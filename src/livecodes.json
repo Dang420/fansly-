@@ -1,0 +1,32 @@
+{
+  "title": "Untitled Project",
+  "description": "",
+  "head": "<meta charset=\"UTF-8\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />",
+  "htmlAttrs": "lang=\"en\" class=\"\"",
+  "tags": [],
+  "activeEditor": "script",
+  "markup": {
+    "language": "html",
+    "content": "<div class=\"tracker-card\">\n  <h2>Fansly Work Tracker</h2>\n  \n  <select id=\"category\">\n    <option value=\"DMs/Engagement\">💬 DMs & Sexting</option>\n    <option value=\"Content Creation\">📸 Content Creation</option>\n    <option value=\"Marketing/Socials\">📱 Marketing (X/Reddit)</option>\n    <option value=\"Admin/Planning\">📝 Admin & Planning</option>\n  </select>\n\n  <div id=\"display\">00:00:00</div>\n  \n  <div class=\"controls\">\n    <button id=\"startBtn\">Start Session</button>\n    <button id=\"stopBtn\" disabled>End & Log</button>\n  </div>\n\n  <div class=\"stats-header\">Session History</div>\n  <ul id=\"log\"></ul>\n</div>\n"
+  },
+  "style": {
+    "language": "css",
+    "content": "body {\n  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n  display: flex;\n  justify-content: center;\n  padding-top: 40px;\n  background-color: #f0f2f5;\n}\n\n.tracker-card {\n  background: white;\n  padding: 1.5rem;\n  border-radius: 16px;\n  box-shadow: 0 15px 35px rgba(0,0,0,0.1);\n  width: 350px;\n  text-align: center;\n}\n\nselect {\n  width: 100%;\n  padding: 10px;\n  border-radius: 8px;\n  border: 1px solid #ddd;\n  margin-bottom: 15px;\n  font-size: 1rem;\n}\n\n#display {\n  font-size: 3.5rem;\n  font-weight: bold;\n  color: #1a73e8;\n  margin: 15px 0;\n  font-variant-numeric: tabular-nums;\n}\n\n.controls button {\n  width: 45%;\n  padding: 12px;\n  border-radius: 8px;\n  border: none;\n  cursor: pointer;\n  font-weight: 600;\n  transition: 0.2s;\n}\n\n#startBtn { background: #34a853; color: white; }\n#stopBtn { background: #ea4335; color: white; }\nbutton:disabled { background: #ccc; cursor: not-allowed; }\n\n.stats-header {\n  margin-top: 25px;\n  font-weight: bold;\n  text-align: left;\n  border-bottom: 2px solid #eee;\n  padding-bottom: 5px;\n}\n\n#log {\n  list-style: none;\n  padding: 0;\n  margin-top: 10px;\n  max-height: 200px;\n  overflow-y: auto;\n  text-align: left;\n}\n\n.log-item {\n  font-size: 0.85rem;\n  padding: 8px;\n  border-bottom: 1px solid #f9f9f9;\n  display: flex;\n  justify-content: space-between;\n}\n\n.log-category { font-weight: bold; color: #555; }\n"
+  },
+  "script": {
+    "language": "javascript",
+    "content": "let startTime;\nlet timerInterval;\nlet elapsedTime = 0;\n\nconst display = document.getElementById('display');\nconst startBtn = document.getElementById('startBtn');\nconst stopBtn = document.getElementById('stopBtn');\nconst categorySelect = document.getElementById('category');\nconst logList = document.getElementById('log');\n\nfunction timeToString(time) {\n  let hh = Math.floor(time / 3600000);\n  let mm = Math.floor((time % 3600000) / 60000);\n  let ss = Math.floor((time % 60000) / 1000);\n  return `${hh.toString().padStart(2, '0')}:${mm.toString().padStart(2, '0')}:${ss.toString().padStart(2, '0')}`;\n}\n\nfunction start() {\n  startTime = Date.now() - elapsedTime;\n  timerInterval = setInterval(() => {\n    elapsedTime = Date.now() - startTime;\n    display.innerHTML = timeToString(elapsedTime);\n  }, 1000);\n  \n  startBtn.disabled = true;\n  stopBtn.disabled = false;\n  categorySelect.disabled = true;\n}\n\nfunction stop() {\n  clearInterval(timerInterval);\n  \n  // Add to log\n  const li = document.createElement('li');\n  li.className = 'log-item';\n  li.innerHTML = `\n    <span class=\"log-category\">${categorySelect.value}</span>\n    <span>${timeToString(elapsedTime)}</span>\n  `;\n  logList.prepend(li);\n\n  // Reset\n  elapsedTime = 0;\n  display.innerHTML = \"00:00:00\";\n  startBtn.disabled = false;\n  stopBtn.disabled = true;\n  categorySelect.disabled = false;\n}\n\nstartBtn.addEventListener('click', start);\nstopBtn.addEventListener('click', stop);\n"
+  },
+  "stylesheets": [],
+  "scripts": [],
+  "cssPreset": "",
+  "processors": [],
+  "customSettings": {},
+  "imports": {},
+  "types": {},
+  "tests": {
+    "language": "typescript",
+    "content": ""
+  },
+  "version": "47"
+}
